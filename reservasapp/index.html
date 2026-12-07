@@ -228,6 +228,11 @@
       }
     }
   </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sagsoftware.github.io/web/reservasapp/" />
+  <meta property="og:title" content="ReservasApp | Agenda online automática para clínicas y negocios" />
+  <meta property="og:description" content="Deja de perder citas y atender llamadas en mitad de consulta. Tus clientes reservan solos 24/7. Pruébalo 30 días gratis sin tarjeta." />
+  <meta property="og:image" content="https://sagsoftware.github.io/web/reservasapp/media/captura-3-panel.png" />
 </head>
 <body>
 
@@ -544,7 +549,7 @@
   <div class="footer-grid">
     <div>© 2026 SAG · Soluciones Automatizadas de Gestión · ReservasApp</div>
     <div class="footer-links">
-      <a href="../index.html">Web Corporativa SAG</a>
+      <span>Web Corporativa SAG</span>
       <a href="../aviso-legal.html">Aviso Legal</a>
       <a href="../privacidad.html">Política de Privacidad</a>
       <a href="../cookies.html">Política de Cookies</a>
@@ -552,8 +557,27 @@
   </div>
 </footer>
 
+  <script id="SAG_FUNNEL_TRACKER">
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var origen = params.get('origen') || params.get('utm_source') || 'directo-web';
+      origen = origen.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 30);
+      var links = document.querySelectorAll('a[href*="wa.me/4915147606844"]');
+      links.forEach(function (a) {
+        try {
+          var url = new URL(a.href);
+          var texto = url.searchParams.get('text') || 'Hola, quiero probar ReservasApp gratis 30 días.';
+          if (texto.indexOf('[Origen:') === -1) {
+            url.searchParams.set('text', texto + ' [Origen: ' + origen + ']');
+            a.href = url.toString();
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
+
 
 
 
